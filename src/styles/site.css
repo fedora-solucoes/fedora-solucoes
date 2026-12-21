@@ -180,6 +180,16 @@ svg {
   flex-shrink: 0;
   transition: transform 0.3s;
 }
+header nav .outline-btn {
+  display: none;
+}
+.enhanced #links.open .outline-btn {
+  display: inline-flex;
+  align-self: flex-start;
+}
+.pill.outline-btn:hover svg {
+  transform: scale(1.08);
+}
 .pill:hover svg {
   transform: translate(2px, -2px);
 }

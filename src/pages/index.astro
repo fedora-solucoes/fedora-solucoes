@@ -1,4 +1,5 @@
 ---
+import ContactButton from "../components/ContactButton.astro"
 import '../styles/site.css'
 import Icon from '../components/Icon.astro'
 import Mock from '../components/Mock.astro'
@@ -34,8 +35,8 @@ if(new URLSearchParams(location.search).get('motion')==='off'||matchMedia('(pref
 <header><div class="wrap flex items-center justify-between">
 <a class="logo" href="#inicio"><img src="/favicon.svg" alt="" width="42" height="42"/>Fedora <span>Soluções</span></a>
 <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><Icon name="menu"/><Icon name="x"/></button>
-<nav aria-label="Principal" id="links">{nav.map(([id,text])=><a href={'#'+id}>{text}</a>)}</nav>
-<a class="pill outline-btn" href={whatsapp||'#contato'}>Vamos conversar <Icon name="up"/></a>
+<nav aria-label="Principal" id="links">{nav.map(([id,text])=><a href={'#'+id}>{text}</a>)}<ContactButton/></nav>
+<ContactButton/>
 
 </div></header>
 <main id="conteudo">

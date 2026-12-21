@@ -24,7 +24,7 @@ document.addEventListener("focusin", (e) => {
 document.addEventListener("click", (e) => {
   if (!(e.target as Element).closest("header")) toggle();
 });
-const nav = all("#links a");
+const nav = all("#links a:not(.outline-btn)");
 function highlight() {
   one("header").classList.toggle("scrolled", scrollY > 12);
   let current = nav

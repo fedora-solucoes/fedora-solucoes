@@ -26,3 +26,7 @@ Capturas em screenshots/ e relatórios em .local/mobile.json, .local/desktop.jso
 ## Pendente
 
 Confirmar WhatsApp comercial e origem HTTPS, rever textos e validar em aparelhos reais. GitHub e Cloudflare não foram acessados para autenticação ou verificação de contas. Skills Cloudflare e Wrangler e ferramenta MCP identificadas no ambiente. Nenhuma integração ou permissão configurada. Sem URL pública, push, deploy ou automação confirmada. Nenhum custo recorrente contratado. Ver o roteiro de revisão no README.
+
+## Atualização do botão de contato
+
+SVG monocromático de 20 px extraído de www.whatsapp.com. npm run validate passou nas 11 larguras. Centro vertical e destino #contato conferidos em 1440 e 390 px. O repositório remoto e o Worker já existem. Verificar o deploy automático após o push.
