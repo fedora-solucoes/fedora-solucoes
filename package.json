@@ -1,0 +1,32 @@
+{
+  "name": "fedora-solucoes",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "eslint": "^10.17.0",
+    "gsap": "^3.15.1",
+    "lighthouse": "^13.9.1",
+    "lucide": "^1.94.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.1"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "build": "astro build",
+    "check": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write src scripts tests docs *.mjs package.json tsconfig.json wrangler.jsonc --ignore-unknown",
+    "test": "node tests/site.mjs",
+    "validate": "npm run check && npm run lint && npm run build && npm test"
+  }
+}

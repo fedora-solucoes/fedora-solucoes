@@ -1,0 +1,16 @@
+---
+import Mock from './Mock.astro'
+---
+<div class="objects" aria-hidden="true">
+<div class="plate">Nami<svg viewBox="0 0 21 21" fill="black">{Array.from({length:441},(_,i)=>Math.sin(i*17)>.05&&<rect x={i%21} y={Math.floor(i/21)} width="1" height="1"/>)}{[[0,0],[14,0],[0,14]].map(([x,y])=><g transform={`translate(${x} ${y})`}><rect width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="white"/><rect x="2" y="2" width="3" height="3"/></g>)}</svg><small>Cardápio</small><b>)))　NFC</b></div>
+<div class="phone"><Mock id={1}/><strong>Nami</strong><small>Perfil da Empresa no Google</small><span>Escrever avaliação</span></div></div>
+<style>
+.objects{background:radial-gradient(at 20% 5%,#545454,#171717 70%);container-type:inline-size;aspect-ratio:1.32;position:relative;overflow:hidden}
+.plate,.phone{position:absolute;box-shadow:1cqw 4cqw 6cqw #0008;text-align:center}
+.plate{width:40%;top:19%;left:13%;background:#eee;color:black;transform:rotate(-12deg);border-radius:2cqw;padding:4cqw;font:6cqw Georgia}
+svg{width:60%;margin:2cqw auto;background:white;padding:1cqw}
+small{color:inherit}small,b,span{display:block;font:600 2cqw Manrope}b{margin-top:3cqw}
+.phone{background:#101010;border:1.2cqw solid #414141;border-radius:5cqw;width:34%;height:82%;right:17%;top:10%;transform:rotate(13deg);padding:5cqw 1cqw;font-size:4cqw}
+strong{display:block;margin:3cqw auto 1cqw}
+span{background:#cde0ff;color:#222;padding:1.5cqw;border-radius:4cqw;margin:4cqw 1cqw}
+</style>

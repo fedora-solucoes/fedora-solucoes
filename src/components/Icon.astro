@@ -1,0 +1,6 @@
+---
+import {ArrowUpRight,ArrowDown,ArrowLeft,ArrowRight,Plus,Menu,X} from 'lucide'
+const paths={up:ArrowUpRight,down:ArrowDown,left:ArrowLeft,right:ArrowRight,plus:Plus,menu:Menu,x:X}
+interface Props {name:keyof typeof paths}
+---
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[Astro.props.name].map(([Tag,props])=><Tag {...props}/>)}</svg>

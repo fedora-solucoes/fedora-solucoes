@@ -1,0 +1,35 @@
+---
+import {projects} from '../data'
+interface Props {id:number}
+const {id}=Astro.props
+const [name]=projects[id]
+const colors=[['#b93210','#ffe8bd','#481704'],['#e7deca','#211912','#bd301a'],['#caff48','#0b1512','#35442d'],['#d2cabe','#313731','#fdf9eb'],['#c4dfeb','#164f62','#fbfcfe'],['#22242b','#eff0ff','#a499ff']][id]
+---
+<div class={'mock m'+id} style={`--paper:${colors[0]};--ink:${colors[1]};--accent:${colors[2]}`} aria-hidden="true">
+<div class="screen">
+<div class="flex justify-between items-center"><strong>{name}</strong><small>{['Menu da casa','季節　 /　 Menu','Treinos','Imóveis','Agenda','Visão geral'][id]}　　━━</small></div>
+<div class="sample">{['Fogo\ne brasa.','Sabor do\nmar.','SUPERE\nSEU\nRITMO.','Espaço\npara viver.','Sua próxima\nconsulta','Pedidos'][id]}</div>
+<svg viewBox="0 0 300 300" fill="var(--accent)">
+{id===0&&<g transform="rotate(-12 150 150)"><path d="M19 128C26 -9 274 -9 281 128Z M20 218H280Q271 271 238 271H62Q26 271 20 218"/><rect x="12" y="165" width="276" height="41" rx="20"/><path d="M15 143H285L208 181 144 156 111 169Z" fill="#ffba28"/>{Array.from({length:12},(_,i)=><ellipse cx={76+i%6*29} cy={82+22*Math.floor(i/6)-11*Math.sin(i)} rx="6" ry="3" fill="var(--ink)"/>)}</g>}
+{id===1&&<><circle cx="160" cy="150" r="132"/><g transform="rotate(28 150 150)">{[80,189].map(x=><g><rect x={x-45} y="69" width="96" height="180" rx="46" fill="#fff5df"/><rect x={x-48} y="51" width="100" height="170" rx="40" fill="#ea764b"/>{[0,1,2,3].map(j=><path d={`M${x-40} ${90+j*30}l80 -18`} stroke="#ffcb9e" stroke-width="7" />)}<rect x={x-49} y="119" width="101" height="42" fill="#232720"/></g>)}</g></>}
+{id===2&&<g transform="rotate(-32 150 150)" fill="var(--ink)"><rect x="0" y="140" width="300" height="20"/>{[26,64,207,245].map((x,i)=><rect x={x} y={i===1||i===2?54:90} width="30" height={i===1||i===2?192:120} rx="5"/>)}</g>}
+{id===3&&<><path d="M0 300V81L176 10V300"/><path fill="#72685a" d="M176 10L300 110V300H176"/>{[0,1,2,3].map(i=><path fill="#303430" d={`M10 ${96+i*55}L161 ${43+i*65}v29L10 ${114+i*55}Z`}/>)}<path fill="#ae9d85" d="M83 300V210L300 164V300"/></>}
+{id===4&&<><rect x="36" y="32" width="230" height="240" rx="25"/><path d="M70 84H230" stroke="var(--ink)" stroke-width="6"/>{Array.from({length:20},(_,i)=><circle cx={80+i%5*35} cy={121+Math.floor(i/5)*33} r={i===13?15:5} fill={i===13?'#0c8d82':'var(--ink)'}/>)}</>}
+{id===5&&<>{[60,96,80,154,123,178,156,218,190,254].map((v,i)=><rect x={10+i*29} y={280-v} width="21" height={v} rx="5" opacity={.5+i*.05}/>)}</>}
+</svg>
+<span>{['Ver lanches','Combinados','Agendar aula','Buscar imóveis','Ver horários','Por período'][id]}　↗</span>
+</div></div>
+<style>
+.mock{container-type:inline-size;aspect-ratio:1.54;background:color-mix(in srgb,var(--paper) 75%,#555);display:grid;place-items:center;overflow:hidden;color:var(--ink)}
+.screen{position:relative;background:var(--paper);width:82%;height:80%;padding:3cqw 4cqw;text-align:left;box-shadow:0 3cqw 6cqw #0003;transition:transform .6s}
+strong{font-size:3.4cqw;letter-spacing:-.07em}small{color:inherit}small,span{font:500 1.6cqw Manrope}
+.sample{font:bold 8cqw/.9 Georgia;letter-spacing:-.06em;white-space:pre;margin-top:6cqw}
+svg{position:absolute;width:50%;right:2%;bottom:2%}
+span{position:absolute;bottom:9%;left:5%;background:var(--ink);color:var(--paper);border-radius:5cqw;padding:1cqw 2cqw}
+.m1 .sample,.m3 .sample{font-weight:400;letter-spacing:-.08em}
+.m2 .sample{font:800 italic 7cqw/.89 Manrope; margin-top:3cqw}
+.m4 .sample,.m5 .sample{font:600 5cqw/1 Manrope}
+.m4 .screen,.m5 .screen{border-radius:2cqw}
+.m5 .screen{background:#15161e}
+:global(article:hover) .screen{transform:scale(1.06)}
+</style>
