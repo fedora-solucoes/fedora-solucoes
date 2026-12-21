@@ -1,112 +1,417 @@
 ---
-import WhatsAppIcon from "../components/WhatsAppIcon.astro"
-import ContactButton from "../components/ContactButton.astro"
-import '../styles/site.css'
-import Icon from '../components/Icon.astro'
-import Mock from '../components/Mock.astro'
-import Local from '../components/Local.astro'
-import {company,nav,whatsapp} from '../config'
-import {projects,services,faq,processSteps} from '../data'
-const title="Fedora Soluções | Sites, sistemas e automações em Americana"
-const description="Sites, sistemas personalizados e automações para empresas de Americana, Santa Bárbara d’Oeste, Nova Odessa e todo o Brasil."
-const canonical=Astro.site?.href
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import ContactButton from "../components/ContactButton.astro";
+import "../styles/site.css";
+import Icon from "../components/Icon.astro";
+import Mock from "../components/Mock.astro";
+import Local from "../components/Local.astro";
+import { company, nav, whatsapp } from "../config";
+import { projects, services, faq, processSteps } from "../data";
+const title = "Fedora Soluções | Sites, sistemas e automações";
+const description =
+  "Sites, sistemas personalizados e automações para empresas de São Paulo e todo o Brasil.";
+const canonical = Astro.site?.href;
 ---
+
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>{title}</title>
-<meta name="description" content={description}/>
-<meta name="theme-color" content="#080808"/>
-<meta property="og:title" content={title}/>
-<meta property="og:description" content={description}/>
-<meta property="og:type" content="website"/>
-<meta property="og:locale" content="pt_BR"/>
-{canonical?<><link rel="canonical" href={canonical}/><meta property="og:url" content={canonical}/><meta property="og:image" content={canonical+'capa.jpg'}/></>:<meta name="robots" content="noindex"/>}
-<link rel="icon" href="/favicon.svg"/>
-<link rel="preload" href="/manrope.ttf" as="font" type="font/ttf" crossorigin/>
-<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:company.name,url:canonical,areaServed:'Brasil'})}/>
-<script is:inline>
-if(new URLSearchParams(location.search).get('motion')==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')
-</script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header><div class="wrap flex items-center justify-between">
-<a class="logo" href="#inicio"><img src="/favicon.svg" alt="" width="42" height="42"/>Fedora <span>Soluções</span></a>
-<button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><Icon name="menu"/><Icon name="x"/></button>
-<nav aria-label="Principal" id="links">{nav.map(([id,text])=><a href={'#'+id}>{text}</a>)}<ContactButton/></nav>
-<ContactButton/>
-
-</div></header>
-<main id="conteudo">
-<section class="hero wrap" id="inicio">
-<div class="intro">
-<div class="label flex items-center gap-3"><i></i> Estúdio de tecnologia</div>
-<h1><span><b>Tecnologia que</b></span><span><b>transforma</b></span><span><b>negócios<span class="dot">.</span></b></span></h1>
-</div>
-<div class="art"><div class="float"><img width="1280" height="1280" src="/forma-0.webp" alt="Escultura metálica em forma de laço contínuo" fetchpriority="high" id="forma"/></div></div>
-<div class="pitch"><p>Criamos sites, sistemas e soluções digitais que aproximam sua empresa dos clientes e simplificam sua operação.</p>
-<div class="actions flex items-center flex-wrap"><a class="pill" href={whatsapp||'#contato'}>Falar sobre meu projeto <Icon name="up"/></a><a href="#solucoes">Explorar soluções <Icon name="down"/></a></div></div>
-<div class="bar flex items-center justify-between">
-<a href="#solucoes" class="label" aria-label="Role para explorar"><span class="circle"><Icon name="down"/></span>Role para explorar</a>
-<div class="controls items-center gap-3"><span aria-live="polite" class="label">01</span><span class="track"></span><span class="label">03</span>
-<button class="circle" aria-label="Escultura anterior"><Icon name="left"/></button><button class="circle" aria-label="Próxima escultura"><Icon name="right"/></button></div>
-</div></section>
-<section class="wrap block-section" id="solucoes">
-<div class="label">01 / Soluções</div><h2>O que fazemos<span>.</span></h2>
-<div class="split">
-<div class="preview">{projects.map((_,i)=><div hidden={i!==3}><Mock id={i}/></div>)}</div>
-<div>{services.map(([name,desc,mock],i)=><details name="services" data-mock={mock} open={i===0} id={'servico-'+i}><summary><small>0{i+1}</small>{name}<Icon name="plus"/></summary><p>{desc}</p></details>)}</div>
-</div></section>
-<section id="projetos" class="wrap block-section">
-<div class="label">02 / Projetos</div><h2>Projetos conceituais<span>.</span></h2>
-<p>Seis demonstrações criadas para explorar possibilidades de uso. São exemplos fictícios, sem vínculo com clientes reais.</p>
-<div class="filters flex-wrap gap-2">{['Todos','Sites','Landing Pages','Cardápios','Sistemas','Automações'].map((name,i)=><button aria-pressed={i===0}>{name}</button>)}</div>
-<div class="gallery grid md:grid-cols-2">{projects.map(([name,cat,type,desc,detail],i)=><article data-cat={cat}>
-<Mock id={i}/><button aria-haspopup="dialog" disabled><span class="flex items-center justify-between"><strong>{name}<span class="sr-only"> — abrir projeto</span></strong><Icon name="up"/></span></button>
-<p>{type} · {cat}</p>
-<dialog aria-labelledby={'title'+i}><form method="dialog"><button class="circle" aria-label="Fechar"><Icon name="x"/></button></form><Mock id={i}/><div class="info"><div class="label">Demonstração conceitual / {cat}</div><h3 id={'title'+i}>{name}</h3><p>{desc} {detail}</p></div></dialog>
-<noscript><p>{desc} {detail}</p></noscript>
-</article>)}</div>
-<aside><h3>Outros projetos que podemos fazer</h3><ul class="flex flex-wrap gap-8"><li>Chatbot</li><li>Assistente pessoal</li></ul></aside>
-</section>
-<section class="wrap block-section split local">
-<Local/><div><div class="label">03 / Comércio local</div><h2>Da mesa<br/>ao Google<span>.</span></h2>
-<p>O cliente aponta a câmera para o QR Code e abre o cardápio. Você atualiza os pratos sem reimprimir o menu.</p><p>Na saída, basta aproximar o celular da placa NFC para abrir a página de avaliação no Google.</p><p>Com o perfil, o site e as redes sociais conectados, quem descobre seu negócio encontra o endereço, os horários e o menu no mesmo lugar.</p></div>
-</section>
-<section class="wrap block-section"><div class="label">04 / Processo</div><h2>Como trabalhamos<span>.</span></h2>
-<ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-7">{processSteps.map(([step,desc],i)=><li><small>0{i+1}</small><h3>{step}</h3><p>{desc}</p></li>)}</ol></section>
-<section class="wrap block-section" id="sobre"><div class="label">05 / Sobre a Fedora</div><h2>Criamos a Fedora em dupla, com um objetivo em comum<span>.</span> <em>Simplificar o acesso à tecnologia para empresas de todos os portes.</em></h2>
-<p>Atendemos Americana, Santa Bárbara d’Oeste, Nova Odessa e região. Também trabalhamos a distância com empresas de todo o Brasil.</p></section>
-<section class="wrap block-section split"><div><div class="label">06 / FAQ</div><h2>Perguntas<br/> frequentes<span>.</span></h2></div>
-<div>{faq.map(([q,a])=><details><summary>{q}<Icon name="plus"/></summary><p>{a}</p></details>)}</div></section>
-<section id="contato" class="wrap block-section">
-<div class="label">07 / Contato</div>
-<h2>Vamos construir<br/> algo <em>juntos<span>?</span></em></h2>
-<p>Escolha como prefere falar com a nossa equipe.</p>
-<div class="contact-options">
-  {whatsapp ? (
-    <a class="pill outline-btn" href={whatsapp}><WhatsAppIcon size={24}/> WhatsApp</a>
-  ) : (
-    <button class="pill outline-btn" disabled aria-label="WhatsApp indisponível" title="WhatsApp indisponível">
-      <WhatsAppIcon size={24}/>
-    </button>
-  )}
-  <a class="pill outline-btn" href={company.instagram} target="_blank" rel="noopener noreferrer">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849s-.012 3.584-.069 4.849c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849s.013-3.583.07-4.849c.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947C23.73 2.699 21.311.273 16.949.073 15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z" fill-rule="evenodd"/>
-    </svg>
-    Instagram
-  </a>
-</div>
-</section></main>
-<footer class="wrap"><div class="grid gap-8 md:grid-cols-3">
-<div><a class="logo" href="#inicio"><img src="/favicon.svg" width="42" height="42" alt=""/>Fedora <span>Soluções</span></a></div>
-<nav aria-label="Rodapé">{nav.map(([id,text])=><a href={'#'+id}>{text}</a>)}</nav>
-<nav aria-label="Serviços">{services.map(([name],i)=><a href={'#servico-'+i}>{name}</a>)}</nav></div>
-<details><summary>Política de privacidade <Icon name="plus"/></summary><p>Este site não usa formulários, cookies de análise ou rastreadores. Fontes e imagens são locais. Ao acessar uma página, o provedor de hospedagem pode processar IP e dados técnicos para entregar e proteger o site. Se você abrir o WhatsApp, a política desse serviço se aplica à conversa.</p></details>
-<div class="flex justify-between items-center py-8"><small>© {new Date().getFullYear()} Fedora Soluções</small><a href="#inicio">Voltar ao topo ↑</a></div></footer>
-<script src="../client.ts"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080808" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    {canonical ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={canonical + "capa.jpg"} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/manrope.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: company.name,
+        url: canonical,
+        areaServed: "Brasil",
+      })}
+    />
+    <script is:inline>
+      if (
+        new URLSearchParams(location.search).get("motion") === "off" ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        document.documentElement.classList.add("still");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+    <header>
+      <div class="wrap flex items-center justify-between">
+        <a class="logo" href="#inicio">
+          <img src="/favicon.svg" alt="" width="42" height="42" />
+          Fedora <span>Soluções</span>
+        </a>
+        <button
+          class="menu"
+          aria-expanded="false"
+          aria-controls="links"
+          aria-label="Menu"
+        >
+          <Icon name="menu" />
+          <Icon name="x" />
+        </button>
+        <nav aria-label="Principal" id="links">
+          {nav.map(([id, text]) => (
+            <a href={"#" + id}>{text}</a>
+          ))}
+          <ContactButton />
+        </nav>
+        <ContactButton />
+      </div>
+    </header>
+    <main id="conteudo">
+      <section class="hero wrap" id="inicio">
+        <div class="intro">
+          <div class="label flex items-center gap-3">
+            <i></i> Estúdio de tecnologia
+          </div>
+          <h1>
+            <span>
+              <b>Tecnologia que</b>
+            </span>
+            <span>
+              <b>transforma</b>
+            </span>
+            <span>
+              <b>
+                negócios<span class="dot">.</span>
+              </b>
+            </span>
+          </h1>
+        </div>
+        <div class="art">
+          <div class="float">
+            <img
+              width="1280"
+              height="1280"
+              src="/forma-0.webp"
+              alt="Escultura metálica em forma de laço contínuo"
+              fetchpriority="high"
+              id="forma"
+            />
+          </div>
+        </div>
+        <div class="pitch">
+          <p>
+            Criamos sites, sistemas e soluções digitais que aproximam sua
+            empresa dos clientes e simplificam sua operação.
+          </p>
+          <div class="actions flex items-center flex-wrap">
+            <a class="pill" href={whatsapp || "#contato"}>
+              Falar sobre meu projeto <Icon name="up" />
+            </a>
+            <a href="#solucoes">
+              Explorar soluções <Icon name="down" />
+            </a>
+          </div>
+        </div>
+        <div class="bar flex items-center justify-between">
+          <a href="#solucoes" class="label" aria-label="Role para explorar">
+            <span class="circle">
+              <Icon name="down" />
+            </span>
+            Role para explorar
+          </a>
+          <div class="controls items-center gap-3">
+            <span aria-live="polite" class="label">
+              01
+            </span>
+            <span class="track"></span>
+            <span class="label">03</span>
+            <button class="circle" aria-label="Escultura anterior">
+              <Icon name="left" />
+            </button>
+            <button class="circle" aria-label="Próxima escultura">
+              <Icon name="right" />
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block-section" id="solucoes">
+        <div class="label">01 / Soluções</div>
+        <h2>
+          O que fazemos<span>.</span>
+        </h2>
+        <div class="split">
+          <div class="preview">
+            {projects.map((_, i) => (
+              <div hidden={i !== 3}>
+                <Mock id={i} />
+              </div>
+            ))}
+          </div>
+          <div>
+            {services.map(([name, desc, mock], i) => (
+              <details
+                name="services"
+                data-mock={mock}
+                open={i === 0}
+                id={"servico-" + i}
+              >
+                <summary>
+                  <small>0{i + 1}</small>
+                  {name}
+                  <Icon name="plus" />
+                </summary>
+                <p>{desc}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="projetos" class="wrap block-section">
+        <div class="label">02 / Projetos</div>
+        <h2>
+          Projetos conceituais<span>.</span>
+        </h2>
+        <p>
+          Seis demonstrações criadas para explorar possibilidades de uso. São
+          exemplos fictícios, sem vínculo com clientes reais.
+        </p>
+        <div class="filters flex-wrap gap-2">
+          {[
+            "Todos",
+            "Sites",
+            "Landing Pages",
+            "Cardápios",
+            "Sistemas",
+            "Automações",
+          ].map((name, i) => (
+            <button aria-pressed={i === 0}>{name}</button>
+          ))}
+        </div>
+        <div class="gallery grid md:grid-cols-2">
+          {projects.map(([name, cat, type, desc, detail], i) => (
+            <article data-cat={cat}>
+              <Mock id={i} />
+              <button aria-haspopup="dialog" disabled>
+                <span class="flex items-center justify-between">
+                  <strong>
+                    {name}
+                    <span class="sr-only"> — abrir projeto</span>
+                  </strong>
+                  <Icon name="up" />
+                </span>
+              </button>
+              <p>
+                {type} · {cat}
+              </p>
+              <dialog aria-labelledby={"title" + i}>
+                <form method="dialog">
+                  <button class="circle" aria-label="Fechar">
+                    <Icon name="x" />
+                  </button>
+                </form>
+                <Mock id={i} />
+                <div class="info">
+                  <div class="label">Demonstração conceitual / {cat}</div>
+                  <h3 id={"title" + i}>{name}</h3>
+                  <p>
+                    {desc} {detail}
+                  </p>
+                </div>
+              </dialog>
+              <noscript>
+                <p>
+                  {desc} {detail}
+                </p>
+              </noscript>
+            </article>
+          ))}
+        </div>
+        <aside>
+          <h3>Outros projetos que podemos fazer</h3>
+          <ul class="flex flex-wrap gap-8">
+            <li>Chatbot</li>
+            <li>Assistente pessoal</li>
+          </ul>
+        </aside>
+      </section>
+      <section class="wrap block-section split local">
+        <Local />
+        <div>
+          <div class="label">03 / Comércio local</div>
+          <h2>
+            Da mesa
+            <br />
+            ao Google<span>.</span>
+          </h2>
+          <p>
+            O cliente aponta a câmera para o QR Code e abre o cardápio. Você
+            atualiza os pratos sem reimprimir o menu.
+          </p>
+          <p>
+            Na saída, basta aproximar o celular da placa NFC para abrir a página
+            de avaliação no Google.
+          </p>
+          <p>
+            Com o perfil, o site e as redes sociais conectados, quem descobre
+            seu negócio encontra o endereço, os horários e o menu no mesmo
+            lugar.
+          </p>
+        </div>
+      </section>
+      <section class="wrap block-section">
+        <div class="label">04 / Processo</div>
+        <h2>
+          Como trabalhamos<span>.</span>
+        </h2>
+        <ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-7">
+          {processSteps.map(([step, desc], i) => (
+            <li>
+              <small>0{i + 1}</small>
+              <h3>{step}</h3>
+              <p>{desc}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="wrap block-section" id="sobre">
+        <div class="label">05 / Sobre a Fedora</div>
+        <h2>
+          Criamos a Fedora em dupla, com um objetivo em comum<span>.</span>{" "}
+          <em>
+            Simplificar o acesso à tecnologia para empresas de todos os portes.
+          </em>
+        </h2>
+        <p>
+          Atendemos toda a região de São Paulo. Também trabalhamos a distância
+          com empresas de todo o Brasil.
+        </p>
+      </section>
+      <section class="wrap block-section split">
+        <div>
+          <div class="label">06 / FAQ</div>
+          <h2>
+            Perguntas
+            <br /> frequentes<span>.</span>
+          </h2>
+        </div>
+        <div>
+          {faq.map(([q, a]) => (
+            <details>
+              <summary>
+                {q}
+                <Icon name="plus" />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="contato" class="wrap block-section">
+        <div class="label">07 / Contato</div>
+        <h2>
+          Vamos construir
+          <br /> algo{" "}
+          <em>
+            juntos<span>?</span>
+          </em>
+        </h2>
+        <p>Escolha como prefere falar com a nossa equipe.</p>
+        <div class="contact-options">
+          {whatsapp ? (
+            <a class="pill outline-btn" href={whatsapp}>
+              <WhatsAppIcon size={24} /> WhatsApp
+            </a>
+          ) : (
+            <button
+              class="pill outline-btn"
+              disabled
+              aria-label="WhatsApp indisponível"
+              title="WhatsApp indisponível"
+            >
+              <WhatsAppIcon size={24} />
+            </button>
+          )}
+          <a
+            class="pill outline-btn"
+            href={company.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849s-.012 3.584-.069 4.849c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849s.013-3.583.07-4.849c.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947C23.73 2.699 21.311.273 16.949.073 15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"
+                fill-rule="evenodd"
+              />
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="grid gap-8 md:grid-cols-3">
+        <div>
+          <a class="logo" href="#inicio">
+            <img src="/favicon.svg" width="42" height="42" alt="" />
+            Fedora <span>Soluções</span>
+          </a>
+        </div>
+        <nav aria-label="Rodapé">
+          {nav.map(([id, text]) => (
+            <a href={"#" + id}>{text}</a>
+          ))}
+        </nav>
+        <nav aria-label="Serviços">
+          {services.map(([name], i) => (
+            <a href={"#servico-" + i}>{name}</a>
+          ))}
+        </nav>
+      </div>
+      <details>
+        <summary>
+          Política de privacidade <Icon name="plus" />
+        </summary>
+        <p>
+          Este site não usa formulários, cookies de análise ou rastreadores.
+          Fontes e imagens são locais. Ao acessar uma página, o provedor de
+          hospedagem pode processar IP e dados técnicos para entregar e proteger
+          o site. Se você abrir o WhatsApp, a política desse serviço se aplica à
+          conversa.
+        </p>
+      </details>
+      <div class="flex justify-between items-center py-8">
+        <small>© {new Date().getFullYear()} Fedora Soluções</small>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </div>
+    </footer>
+    <script src="../client.ts"></script>
+  </body>
+</html>
