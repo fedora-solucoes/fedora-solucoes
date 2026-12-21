@@ -133,6 +133,6 @@ export const faq = [
   ],
   [
     "Vocês atendem outras cidades?",
-    "Sim. Atendemos Americana, Santa Bárbara d’Oeste, Nova Odessa e região, além de projetos a distância em todo o Brasil.",
+    "Sim. Atendemos toda a região de São Paulo, além de projetos a distância em todo o Brasil.",
   ],
 ];
