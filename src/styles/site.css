@@ -489,6 +489,33 @@ article p {
   font-size: clamp(38px, 8vw, 152px);
   margin: 0.45em 0;
 }
+.contact-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 396px;
+  margin-inline: auto;
+}
+.contact-options .pill {
+  min-height: 54px;
+  padding-inline: 10px;
+  gap: 10px;
+}
+.contact-options button:disabled {
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--fg);
+  border-color: #484848;
+}
+.contact-options button:disabled svg {
+  transform: none;
+}
+@media (max-width: 349px) {
+  .contact-options {
+    grid-template-columns: 1fr;
+    max-width: 220px;
+  }
+}
 #contato p {
   margin: 0 auto 30px;
 }

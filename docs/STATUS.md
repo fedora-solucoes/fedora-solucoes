@@ -30,3 +30,7 @@ Confirmar WhatsApp comercial e origem HTTPS, rever textos e validar em aparelhos
 ## Atualização do botão de contato
 
 SVG monocromático de 20 px extraído de www.whatsapp.com. npm run validate passou nas 11 larguras. Centro vertical e destino #contato conferidos em 1440 e 390 px. O repositório remoto e o Worker já existem. Verificar o deploy automático após o push.
+
+## Contato da seção 07
+
+Título preservado. Instagram oficial em nova aba. WhatsApp apenas com ícone desativado até confirmação do número. npm run validate passou nas 11 larguras. Verificados o destino do Instagram e o espaçamento de 16 px, com empilhamento abaixo de 350 px.
