@@ -1,6 +1,6 @@
 export const company = {
   name: "Fedora Soluções",
-  whatsapp: "" as string,
+  whatsapp: "5511928162061" as string,
   instagram: "https://www.instagram.com/fedora_solucoes/",
 };
 export const whatsapp = company.whatsapp
