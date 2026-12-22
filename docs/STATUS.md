@@ -42,3 +42,7 @@ Número configurado em src/config.ts. Os quatro links usam wa.me com a mensagem 
 ## Projeto real na seção 02
 
 Studio Fátima Pereira adicionado como primeiro projeto, identificado como real. Os outros seis continuam como demonstrações conceituais. A tela é uma ilustração, sem dados de clientes e sem link para o sistema. Citação do nome autorizada, segundo o responsável pelo projeto. npm run validate passou nas 11 larguras.
+
+## Painel de impressão 3D na seção 02
+
+Segundo projeto real, em implantação. O card usa public/painel-impressao.webp, captura do protótipo com dados simulados. Nome do cliente, produtos e quantidade de máquinas foram trocados ou retirados, porque não há autorização registrada para citar o cliente. Sem link para o sistema nem para o protótipo. Tipos, lint, build e testes passaram nas 11 larguras.

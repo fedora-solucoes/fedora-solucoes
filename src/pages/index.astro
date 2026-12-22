@@ -11,7 +11,7 @@ import {
   services,
   faq,
   processSteps,
-  realProject,
+  realProjects,
   galleryOrder,
 } from "../data";
 const title = "Fedora Soluções | Sites, sistemas e automações";
@@ -206,9 +206,9 @@ const canonical = Astro.site?.href;
           Projetos<span>.</span>
         </h2>
         <p>
-          O Studio Fátima Pereira é um sistema real que desenvolvemos. Os outros
-          seis projetos são demonstrações conceituais, sem vínculo com clientes
-          reais.
+          O Studio Fátima Pereira e o Painel de impressão 3D são sistemas reais
+          que desenvolvemos. Os outros seis projetos são demonstrações
+          conceituais, sem vínculo com clientes reais.
         </p>
         <div class="filters flex-wrap gap-2">
           {[
@@ -225,9 +225,9 @@ const canonical = Astro.site?.href;
         <div class="gallery grid md:grid-cols-2">
           {galleryOrder.map((i) => {
             const [name, cat, type, desc, detail] = projects[i];
-            const real = i === realProject;
+            const real = realProjects[i];
             return (
-              <article data-cat={cat} class:list={{ featured: real }}>
+              <article data-cat={cat} class:list={{ featured: !!real }}>
                 <Mock id={i} />
                 <button aria-haspopup="dialog" disabled>
                   <span class="flex items-center justify-between">
@@ -260,7 +260,7 @@ const canonical = Astro.site?.href;
                     </p>
                     {real && (
                       <p class="note">
-                        A tela acima é uma ilustração, sem dados de clientes.
+                        {real}
                       </p>
                     )}
                   </div>

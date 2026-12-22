@@ -96,7 +96,7 @@ try {
     );
     await page.locator("#servico-2 summary").click();
     assert.ok(await page.locator("#servico-2 p").isVisible());
-    for (const [i, count] of [7, 1, 1, 2, 2, 1].entries()) {
+    for (const [i, count] of [8, 1, 1, 2, 3, 1].entries()) {
       await page.locator(".filters button").nth(i).click();
       assert.equal(await page.locator("article:visible").count(), count);
     }
