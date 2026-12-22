@@ -408,6 +408,40 @@ h3 {
 article > button > span {
   margin: 16px 0 3px;
 }
+.featured .summary,
+.info .note {
+  margin-top: 14px;
+}
+.info .note {
+  font-size: 14px;
+}
+@media (min-width: 768px) {
+  .featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 2.6vw;
+  }
+  .featured > .mock {
+    grid-area: 1/1/6;
+  }
+  .featured > :not(.mock, dialog) {
+    grid-column: 2;
+  }
+  .featured > button {
+    grid-row: 2;
+  }
+  .featured > p {
+    grid-row: 3;
+  }
+  .featured > .summary {
+    grid-row: 4;
+  }
+  .featured > noscript {
+    grid-row: 5;
+  }
+}
 aside {
   display: flex;
   justify-content: space-between;

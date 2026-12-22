@@ -1,6 +1,6 @@
 # Fedora Soluções
 
-Site institucional estático em português para uma empresa de tecnologia de Americana e região. Os seis projetos são estudos conceituais. As telas, o QR ilustrativo e a placa NFC não realizam operações comerciais.
+Site institucional estático em português para uma empresa de tecnologia de Americana e região. O Studio Fátima Pereira é um projeto real. Os outros seis são estudos conceituais. As telas, o QR ilustrativo e a placa NFC não realizam operações comerciais.
 
 ## Execução local
 

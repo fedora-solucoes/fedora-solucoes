@@ -83,7 +83,17 @@ export const projects = [
     "Consulte pedidos, estoque e tarefas pendentes sem alternar entre planilhas.",
     "Filtros por período e unidade conectam a visão geral à lista de itens que precisam de atenção. O gráfico é ilustrativo.",
   ],
+  [
+    "Studio Fátima Pereira",
+    "Sistemas",
+    "Estúdio de manicure e beleza",
+    "Sistema web de gestão que reúne agenda, clientes, profissionais parceiros e serviços, para usar no computador e no celular.",
+    "A agenda por dia, semana e mês impede horários em conflito para o mesmo profissional. O painel mostra atendimentos e faturamento por período, e os dados de cada cliente podem ser exportados ou excluídos, como prevê a LGPD.",
+  ],
 ] as const;
+// Índice do projeto real. Os demais são estudos conceituais.
+export const realProject = 6;
+export const galleryOrder = [6, 0, 1, 2, 3, 4, 5] as const;
 export const processSteps = [
   [
     "Entendemos seu negócio",

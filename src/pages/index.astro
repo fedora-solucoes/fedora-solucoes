@@ -6,7 +6,14 @@ import Icon from "../components/Icon.astro";
 import Mock from "../components/Mock.astro";
 import Local from "../components/Local.astro";
 import { company, nav, whatsapp } from "../config";
-import { projects, services, faq, processSteps } from "../data";
+import {
+  projects,
+  services,
+  faq,
+  processSteps,
+  realProject,
+  galleryOrder,
+} from "../data";
 const title = "Fedora Soluções | Sites, sistemas e automações";
 const description =
   "Sites, sistemas personalizados e automações para empresas de São Paulo e todo o Brasil.";
@@ -196,11 +203,12 @@ const canonical = Astro.site?.href;
       <section id="projetos" class="wrap block-section">
         <div class="label">02 / Projetos</div>
         <h2>
-          Projetos conceituais<span>.</span>
+          Projetos<span>.</span>
         </h2>
         <p>
-          Seis demonstrações criadas para explorar possibilidades de uso. São
-          exemplos fictícios, sem vínculo com clientes reais.
+          O Studio Fátima Pereira é um sistema real que desenvolvemos. Os outros
+          seis projetos são demonstrações conceituais, sem vínculo com clientes
+          reais.
         </p>
         <div class="filters flex-wrap gap-2">
           {[
@@ -215,43 +223,54 @@ const canonical = Astro.site?.href;
           ))}
         </div>
         <div class="gallery grid md:grid-cols-2">
-          {projects.map(([name, cat, type, desc, detail], i) => (
-            <article data-cat={cat}>
-              <Mock id={i} />
-              <button aria-haspopup="dialog" disabled>
-                <span class="flex items-center justify-between">
-                  <strong>
-                    {name}
-                    <span class="sr-only"> — abrir projeto</span>
-                  </strong>
-                  <Icon name="up" />
-                </span>
-              </button>
-              <p>
-                {type} · {cat}
-              </p>
-              <dialog aria-labelledby={"title" + i}>
-                <form method="dialog">
-                  <button class="circle" aria-label="Fechar">
-                    <Icon name="x" />
-                  </button>
-                </form>
+          {galleryOrder.map((i) => {
+            const [name, cat, type, desc, detail] = projects[i];
+            const real = i === realProject;
+            return (
+              <article data-cat={cat} class:list={{ featured: real }}>
                 <Mock id={i} />
-                <div class="info">
-                  <div class="label">Demonstração conceitual / {cat}</div>
-                  <h3 id={"title" + i}>{name}</h3>
-                  <p>
-                    {desc} {detail}
-                  </p>
-                </div>
-              </dialog>
-              <noscript>
+                <button aria-haspopup="dialog" disabled>
+                  <span class="flex items-center justify-between">
+                    <strong>
+                      {name}
+                      <span class="sr-only"> — abrir projeto</span>
+                    </strong>
+                    <Icon name="up" />
+                  </span>
+                </button>
                 <p>
-                  {desc} {detail}
+                  {type} · {cat}
+                  {real && " · Projeto real"}
                 </p>
-              </noscript>
-            </article>
-          ))}
+                {real && <p class="summary">{desc}</p>}
+                <dialog aria-labelledby={"title" + i}>
+                  <form method="dialog">
+                    <button class="circle" aria-label="Fechar">
+                      <Icon name="x" />
+                    </button>
+                  </form>
+                  <Mock id={i} />
+                  <div class="info">
+                    <div class="label">
+                      {real ? "Projeto real" : "Demonstração conceitual"} / {cat}
+                    </div>
+                    <h3 id={"title" + i}>{name}</h3>
+                    <p>
+                      {desc} {detail}
+                    </p>
+                    {real && (
+                      <p class="note">
+                        A tela acima é uma ilustração, sem dados de clientes.
+                      </p>
+                    )}
+                  </div>
+                </dialog>
+                <noscript>
+                  <p>{real ? detail : `${desc} ${detail}`}</p>
+                </noscript>
+              </article>
+            );
+          })}
         </div>
         <aside>
           <h3>Outros projetos que podemos fazer</h3>

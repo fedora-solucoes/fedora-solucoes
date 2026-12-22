@@ -38,3 +38,7 @@ Título preservado. Instagram oficial em nova aba. WhatsApp apenas com ícone de
 ## WhatsApp ativo
 
 Número configurado em src/config.ts. Os quatro links usam wa.me com a mensagem de company.whatsappMessage. No computador, src/client.ts troca o destino para o WhatsApp Web, sem a página intermediária. No celular e sem JavaScript, permanece wa.me. WhatsApp e Instagram abrem em outra guia. tests/site.mjs confere os três casos. Pendente executar npm run validate com Node 24 após essa mudança.
+
+## Projeto real na seção 02
+
+Studio Fátima Pereira adicionado como primeiro projeto, identificado como real. Os outros seis continuam como demonstrações conceituais. A tela é uma ilustração, sem dados de clientes e sem link para o sistema. Citação do nome autorizada, segundo o responsável pelo projeto. npm run validate passou nas 11 larguras.

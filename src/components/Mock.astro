@@ -3,12 +3,12 @@ import {projects} from '../data'
 interface Props {id:number}
 const {id}=Astro.props
 const [name]=projects[id]
-const colors=[['#b93210','#ffe8bd','#481704'],['#e7deca','#211912','#bd301a'],['#caff48','#0b1512','#35442d'],['#d2cabe','#313731','#fdf9eb'],['#c4dfeb','#164f62','#fbfcfe'],['#22242b','#eff0ff','#a499ff']][id]
+const colors=[['#b93210','#ffe8bd','#481704'],['#e7deca','#211912','#bd301a'],['#caff48','#0b1512','#35442d'],['#d2cabe','#313731','#fdf9eb'],['#c4dfeb','#164f62','#fbfcfe'],['#22242b','#eff0ff','#a499ff'],['#fdf6f7','#3d2f2b','#c36f82']][id]
 ---
 <div class={'mock m'+id} style={`--paper:${colors[0]};--ink:${colors[1]};--accent:${colors[2]}`} aria-hidden="true">
 <div class="screen">
-<div class="flex justify-between items-center"><strong>{name}</strong><small>{['Menu da casa','季節　 /　 Menu','Treinos','Imóveis','Agenda','Visão geral'][id]}　　━━</small></div>
-<div class="sample">{['Fogo\ne brasa.','Sabor do\nmar.','SUPERE\nSEU\nRITMO.','Espaço\npara viver.','Sua próxima\nconsulta','Pedidos'][id]}</div>
+<div class="flex justify-between items-center"><strong>{name}</strong><small>{['Menu da casa','季節　 /　 Menu','Treinos','Imóveis','Agenda','Visão geral','Gestão do estúdio'][id]}　　━━</small></div>
+<div class="sample">{['Fogo\ne brasa.','Sabor do\nmar.','SUPERE\nSEU\nRITMO.','Espaço\npara viver.','Sua próxima\nconsulta','Pedidos','Agenda\nda semana'][id]}</div>
 <svg viewBox="0 0 300 300" fill="var(--accent)">
 {id===0&&<g transform="rotate(-12 150 150)"><path d="M19 128C26 -9 274 -9 281 128Z M20 218H280Q271 271 238 271H62Q26 271 20 218"/><rect x="12" y="165" width="276" height="41" rx="20"/><path d="M15 143H285L208 181 144 156 111 169Z" fill="#ffba28"/>{Array.from({length:12},(_,i)=><ellipse cx={76+i%6*29} cy={82+22*Math.floor(i/6)-11*Math.sin(i)} rx="6" ry="3" fill="var(--ink)"/>)}</g>}
 {id===1&&<><circle cx="160" cy="150" r="132"/><g transform="rotate(28 150 150)">{[80,189].map(x=><g><rect x={x-45} y="69" width="96" height="180" rx="46" fill="#fff5df"/><rect x={x-48} y="51" width="100" height="170" rx="40" fill="#ea764b"/>{[0,1,2,3].map(j=><path d={`M${x-40} ${90+j*30}l80 -18`} stroke="#ffcb9e" stroke-width="7" />)}<rect x={x-49} y="119" width="101" height="42" fill="#232720"/></g>)}</g></>}
@@ -16,8 +16,9 @@ const colors=[['#b93210','#ffe8bd','#481704'],['#e7deca','#211912','#bd301a'],['
 {id===3&&<><path d="M0 300V81L176 10V300"/><path fill="#72685a" d="M176 10L300 110V300H176"/>{[0,1,2,3].map(i=><path fill="#303430" d={`M10 ${96+i*55}L161 ${43+i*65}v29L10 ${114+i*55}Z`}/>)}<path fill="#ae9d85" d="M83 300V210L300 164V300"/></>}
 {id===4&&<><rect x="36" y="32" width="230" height="240" rx="25"/><path d="M70 84H230" stroke="var(--ink)" stroke-width="6"/>{Array.from({length:20},(_,i)=><circle cx={80+i%5*35} cy={121+Math.floor(i/5)*33} r={i===13?15:5} fill={i===13?'#0c8d82':'var(--ink)'}/>)}</>}
 {id===5&&<>{[60,96,80,154,123,178,156,218,190,254].map((v,i)=><rect x={10+i*29} y={280-v} width="21" height={v} rx="5" opacity={.5+i*.05}/>)}</>}
+{id===6&&<><rect x="1" y="30" width="298" height="258" rx="16" fill="#fff" stroke="#e9d5c9" stroke-width="2"/><path d="M1 76H299M61 76V288M120 76V288M180 76V288M239 76V288" stroke="#f4ebe4" stroke-width="2"/>{[0,1,2,3,4].map(i=><circle cx={31+i*59.5} cy="53" r={i===2?13:5} fill={i===2?'var(--accent)':'#d9bba9'}/>)}{[[0,88,54,0],[0,176,40,1],[1,112,74,1],[1,222,46,0],[2,88,40,2],[2,150,88,0],[3,100,50,0],[3,196,62,2],[4,130,60,1],[4,214,40,0]].map(([day,y,h,tone])=><g><rect x={6+day*59.5} y={y} width="50" height={h} rx="7" fill={['#f2d3da','#e3cf9f','#e9d5c9'][tone]}/><rect x={6+day*59.5} y={y} width="5" height={h} rx="2.5" fill={['#c36f82','#b8975a','#a88370'][tone]}/><path d={`M${18+day*59.5} ${y+14}h28M${18+day*59.5} ${y+25}h18`} stroke="#3d2f2b" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></g>)}</>}
 </svg>
-<span>{['Ver lanches','Combinados','Agendar aula','Buscar imóveis','Ver horários','Por período'][id]}　↗</span>
+<span>{['Ver lanches','Combinados','Agendar aula','Buscar imóveis','Ver horários','Por período','Novo agendamento'][id]}　↗</span>
 </div></div>
 <style>
 .mock{container-type:inline-size;aspect-ratio:1.54;background:color-mix(in srgb,var(--paper) 75%,#555);display:grid;place-items:center;overflow:hidden;color:var(--ink)}
@@ -29,7 +30,8 @@ span{position:absolute;bottom:9%;left:5%;background:var(--ink);color:var(--paper
 .m1 .sample,.m3 .sample{font-weight:400;letter-spacing:-.08em}
 .m2 .sample{font:800 italic 7cqw/.89 Manrope; margin-top:3cqw}
 .m4 .sample,.m5 .sample{font:600 5cqw/1 Manrope}
-.m4 .screen,.m5 .screen{border-radius:2cqw}
+.m6 .sample{font:600 6cqw/1 Georgia}
+.m4 .screen,.m5 .screen,.m6 .screen{border-radius:2cqw}
 .m5 .screen{background:#15161e}
 :global(article:hover) .screen{transform:scale(1.06)}
 </style>
