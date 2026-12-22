@@ -227,7 +227,7 @@ const canonical = Astro.site?.href;
             const [name, cat, type, desc, detail] = projects[i];
             const real = realProjects[i];
             return (
-              <article data-cat={cat} class:list={{ featured: !!real }}>
+              <article data-cat={cat}>
                 <Mock id={i} />
                 <button aria-haspopup="dialog" disabled>
                   <span class="flex items-center justify-between">
@@ -240,16 +240,14 @@ const canonical = Astro.site?.href;
                 </button>
                 <p>
                   {type} · {cat}
-                  {real && " · Projeto real"}
                 </p>
-                {real && <p class="summary">{desc}</p>}
                 <dialog aria-labelledby={"title" + i}>
                   <form method="dialog">
                     <button class="circle" aria-label="Fechar">
                       <Icon name="x" />
                     </button>
                   </form>
-                  <Mock id={i} />
+                  <Mock id={i} full />
                   <div class="info">
                     <div class="label">
                       {real ? "Projeto real" : "Demonstração conceitual"} / {cat}
@@ -266,7 +264,7 @@ const canonical = Astro.site?.href;
                   </div>
                 </dialog>
                 <noscript>
-                  <p>{real ? detail : `${desc} ${detail}`}</p>
+                  <p>{desc} {detail}</p>
                 </noscript>
               </article>
             );

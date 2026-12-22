@@ -45,4 +45,4 @@ Studio Fátima Pereira adicionado como primeiro projeto, identificado como real.
 
 ## Painel de impressão 3D na seção 02
 
-Segundo projeto real, em implantação. O card usa public/painel-impressao.webp, captura do protótipo com dados simulados. Nome do cliente, produtos e quantidade de máquinas foram trocados ou retirados, porque não há autorização registrada para citar o cliente. Sem link para o sistema nem para o protótipo. Tipos, lint, build e testes passaram nas 11 larguras.
+Segundo projeto real, em implantação. Todos os cards da seção usam o mesmo formato, com imagem, título e categoria. A imagem do card é uma versão resumida do protótipo. A descrição aberta usa public/painel-impressao.webp, captura do protótipo com dados simulados. Nome do cliente, produtos e quantidade de máquinas foram trocados ou retirados, porque não há autorização registrada para citar o cliente. Sem link para o sistema nem para o protótipo. Tipos, lint, build e testes passaram nas 11 larguras.

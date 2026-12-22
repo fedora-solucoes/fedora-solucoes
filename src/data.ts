@@ -86,14 +86,14 @@ export const projects = [
   [
     "Studio Fátima Pereira",
     "Sistemas",
-    "Estúdio de manicure e beleza",
+    "Estúdio de beleza",
     "Sistema web de gestão que reúne agenda, clientes, profissionais parceiros e serviços, para usar no computador e no celular.",
     "A agenda por dia, semana e mês impede horários em conflito para o mesmo profissional. O painel mostra atendimentos e faturamento por período, e os dados de cada cliente podem ser exportados ou excluídos, como prevê a LGPD.",
   ],
   [
     "Painel de impressão 3D",
     "Sistemas",
-    "Produção em impressoras 3D",
+    "Impressão 3D",
     "Painel web que acompanha as impressoras em tempo real, com estado, progresso, tempo restante e temperaturas de cada máquina.",
     "A lista Agora fazer mostra à equipe quais máquinas pedem atenção, e as peças prontas entram no estoque sem digitação. O sistema roda na rede local da empresa, junto das impressoras, e está em implantação.",
   ],
