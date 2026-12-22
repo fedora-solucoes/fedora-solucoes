@@ -68,8 +68,22 @@ try {
       await page.locator("#forma").getAttribute("src"),
       "/forma-1.webp",
     );
-    await page.locator(".actions a").first().click();
-    assert.ok(page.url().endsWith("#contato"));
+    for (const [selector, count] of [
+      [".contact-options a[href*='whatsapp.com/']", 1],
+      [".actions a[href*='whatsapp.com/']", 1],
+      ["header a[href*='whatsapp.com/']", 2],
+    ]) {
+      const hrefs = await page
+        .locator(selector)
+        .evaluateAll((links) => links.map((a) => a.href));
+      assert.equal(hrefs.length, count);
+      for (const href of hrefs)
+        assert.match(
+          href,
+          /^https:\/\/web\.whatsapp\.com\/send\?phone=\d{12,13}&text=Ol%C3%A1/,
+        );
+    }
+    assert.equal(await page.locator(".contact-options button").count(), 0);
     await page.locator("#servico-2 summary").click();
     assert.ok(await page.locator("#servico-2 p").isVisible());
     for (const [i, count] of [6, 1, 1, 2, 1, 1].entries()) {
@@ -86,6 +100,24 @@ try {
       assert.ok(await button.evaluate((b) => b === document.activeElement));
     }
     await page.close();
+  }
+  for (const options of [
+    { isMobile: true, hasTouch: true },
+    { javaScriptEnabled: false },
+  ]) {
+    const p = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+      ...options,
+    });
+    await p.goto(base + "?motion=off");
+    if (options.isMobile) await p.waitForSelector(".enhanced");
+    const hrefs = await p
+      .locator("a[href^='https://wa.me/']")
+      .evaluateAll((links) => links.map((a) => a.href));
+    assert.equal(hrefs.length, 4);
+    for (const href of hrefs)
+      assert.match(href, /^https:\/\/wa\.me\/\d{12,13}\?text=Ol%C3%A1/);
+    await p.close();
   }
   for (const mode of ["on", "reduce", "noscript"]) {
     const p = await browser.newPage({

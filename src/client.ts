@@ -4,6 +4,17 @@ const one = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const all = (s: string) =>
   Array.from(document.querySelectorAll<HTMLElement>(s));
+// No computador, o wa.me para numa página intermediária. O WhatsApp Web abre a conversa.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches)
+  document
+    .querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]')
+    .forEach((a) => {
+      a.href =
+        "https://web.whatsapp.com/send?phone=" +
+        a.pathname.slice(1) +
+        "&" +
+        a.search.slice(1);
+    });
 const menu = one(".menu"),
   links = one("#links");
 function toggle(open = false) {

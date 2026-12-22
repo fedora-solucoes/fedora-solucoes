@@ -34,3 +34,7 @@ SVG monocromático de 20 px extraído de www.whatsapp.com. npm run validate pass
 ## Contato da seção 07
 
 Título preservado. Instagram oficial em nova aba. WhatsApp apenas com ícone desativado até confirmação do número. npm run validate passou nas 11 larguras. Verificados o destino do Instagram e o espaçamento de 16 px, com empilhamento abaixo de 350 px.
+
+## WhatsApp ativo
+
+Número configurado em src/config.ts. Os quatro links usam wa.me com a mensagem de company.whatsappMessage. No computador, src/client.ts troca o destino para o WhatsApp Web, sem a página intermediária. No celular e sem JavaScript, permanece wa.me. tests/site.mjs confere os três casos. Pendente executar npm run validate com Node 24 após essa mudança.
