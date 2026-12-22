@@ -126,7 +126,12 @@ const canonical = Astro.site?.href;
             empresa dos clientes e simplificam sua operação.
           </p>
           <div class="actions flex items-center flex-wrap">
-            <a class="pill" href={whatsapp || "#contato"}>
+            <a
+              class="pill"
+              href={whatsapp || "#contato"}
+              target={whatsapp ? "_blank" : undefined}
+              rel={whatsapp ? "noopener noreferrer" : undefined}
+            >
               Falar sobre meu projeto <Icon name="up" />
             </a>
             <a href="#solucoes">
@@ -340,7 +345,12 @@ const canonical = Astro.site?.href;
         <p>Escolha como prefere falar com a nossa equipe.</p>
         <div class="contact-options">
           {whatsapp ? (
-            <a class="pill outline-btn" href={whatsapp}>
+            <a
+              class="pill outline-btn"
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <WhatsAppIcon size={24} /> WhatsApp
             </a>
           ) : (

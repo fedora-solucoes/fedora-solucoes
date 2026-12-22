@@ -2,6 +2,6 @@
 import WhatsAppIcon from "./WhatsAppIcon.astro"
 import {whatsapp} from "../config"
 ---
-<a class="pill outline-btn" href={whatsapp||'#contato'}>Vamos conversar
+<a class="pill outline-btn" href={whatsapp||'#contato'} target={whatsapp?'_blank':undefined} rel={whatsapp?'noopener noreferrer':undefined}>Vamos conversar
   <WhatsAppIcon/>
 </a>

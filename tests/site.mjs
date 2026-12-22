@@ -84,6 +84,16 @@ try {
         );
     }
     assert.equal(await page.locator(".contact-options button").count(), 0);
+    assert.deepEqual(
+      await page
+        .locator("a[href^='http']")
+        .evaluateAll((links) =>
+          links
+            .filter((a) => a.target !== "_blank" || a.relList.length !== 2)
+            .map((a) => a.href),
+        ),
+      [],
+    );
     await page.locator("#servico-2 summary").click();
     assert.ok(await page.locator("#servico-2 p").isVisible());
     for (const [i, count] of [6, 1, 1, 2, 1, 1].entries()) {
